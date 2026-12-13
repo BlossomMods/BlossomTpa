@@ -5,13 +5,14 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.codedsakura.blossom.lib.BlossomLib;
 import dev.codedsakura.blossom.lib.config.ConfigManager;
-import dev.codedsakura.blossom.lib.permissions.Permissions;
 import dev.codedsakura.blossom.lib.teleport.TeleportUtils;
 import dev.codedsakura.blossom.lib.text.TextUtils;
 import dev.codedsakura.blossom.lib.utils.CustomLogger;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import org.apache.logging.log4j.core.Logger;
 
@@ -30,34 +31,29 @@ public class BlossomTpa implements ModInitializer {
     @Override
     public void onInitialize() {
         BlossomLib.addCommand(literal("tpa")
-                .requires(Permissions.require("blossom.tpa", true)
-                        .or(Permissions.require("blossom.tpa.command.tpa", true)))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-tpa", "tpa"), true))
             .then(argument("target", EntityArgument.player())
                 .executes(this::runTpaTo)));
 
         BlossomLib.addCommand(literal("tpahere")
-                .requires(Permissions.require("blossom.tpa.here", true)
-                        .or(Permissions.require("blossom.tpa.command.tpahere", true)))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-tpa", "tpahere"), true))
             .then(argument("target", EntityArgument.player())
                 .executes(this::runTpaHere)));
 
         BlossomLib.addCommand(literal("tpaaccept")
-                .requires(Permissions.require("blossom.tpa", true)
-                        .or(Permissions.require("blossom.tpa.command.tpaaccept", true)))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-tpa", "tpaaccept"), true))
             .executes(this::acceptTpaAuto)
             .then(argument("target", EntityArgument.player())
                 .executes(this::acceptTpaTarget)));
 
         BlossomLib.addCommand(literal("tpadeny")
-                .requires(Permissions.require("blossom.tpa", true)
-                        .or(Permissions.require("blossom.tpa.command.tpadeny", true)))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-tpa", "tpadeny"), true))
             .executes(this::denyTpaAuto)
             .then(argument("target", EntityArgument.player())
                 .executes(this::denyTpaTarget)));
 
         BlossomLib.addCommand(literal("tpacancel")
-                .requires(Permissions.require("blossom.tpa", true)
-                        .or(Permissions.require("blossom.tpa.command.tpacancel", true)))
+                .requires(PermissionPredicates.require(Identifier.fromNamespaceAndPath("blossom-tpa", "tpacancel"), true))
             .executes(this::cancelTpaAuto)
             .then(argument("target", EntityArgument.player())
                 .executes(this::cancelTpaTarget)));
@@ -73,7 +69,7 @@ public class BlossomTpa implements ModInitializer {
             return Command.SINGLE_SUCCESS;
         }
 
-        if (Permissions.check(receiver, "blossom.tpa.disallowed", false)) {
+        if (receiver.checkPermission(Identifier.fromNamespaceAndPath("blossom-tpa", "disallowed"), false)) {
             TextUtils.sendErr(ctx, "blossom.tpa.fail.disallowed", receiver);
             return Command.SINGLE_SUCCESS;
         }
@@ -84,12 +80,12 @@ public class BlossomTpa implements ModInitializer {
         boolean forced = false;
 
         if (tpaHere) {
-            if (Permissions.check(receiver, "blossom.tpa.accept.always.tpahere", false) ||
-                    Permissions.check(initiator, "blossom.tpa.accept.force.tpahere", false)) {
+            if (receiver.checkPermission(Identifier.fromNamespaceAndPath("blossom-tpa", "accept/always/tpahere"), false) ||
+                    receiver.checkPermission(Identifier.fromNamespaceAndPath("blossom-tpa", "accept/force/tpahere"), false)) {
                 forced = true;
             }
-        } else if (Permissions.check(receiver, "blossom.tpa.accept.always.tpa", false) ||
-                Permissions.check(initiator, "blossom.tpa.accept.force.tpa", false)) {
+        } else if (receiver.checkPermission(Identifier.fromNamespaceAndPath("blossom-tpa", "accept/always/tpa"), false) ||
+                receiver.checkPermission(Identifier.fromNamespaceAndPath("blossom-tpa", "accept/force/tpa"), false)) {
             forced = true;
         }
 

@@ -30,27 +30,32 @@ teleport again
 ## Commands & their permissions
 
 - `/tpa <target>` - initiates a tpa request to `<target>`  
-  Permission: `blossom.tpa` (default: true) OR `blossom.tpa.command.tpa` (default: true)
+  Permission: `blossom-tpa:tpa` (default: ALL)
 - `/tpahere <target>` - initiates a tpahere request for `<target>`  
-  Permission: `blossom.tpa.here` (default: true) OR `blossom.tpa.command.tpahere` (default: true)
+  Permission: `blossom-tpa:tpahere` (default: ALL)
 - `/tpaaccept [<target>]` - accepts a tpa/tpahere request from `<target>`  
-  Permission: `blossom.tpa` (default: true) OR `blossom.tpa.command.tpaaccept` (default: true)
+  Permission: `blossom-tpa:tpaaccept` (default: ALL)
 - `/tpadeny [<target>]` - denies a tpa/tpahere request from `<target>`  
-  Permission: `blossom.tpa` (default: true) OR `blossom.tpa.command.tpadeny` (default: true)
+  Permission: `blossom-tpa:tpadeny` (default: ALL)
 - `/tpacancel [<target>]` - cancels a tpa/tpahere request to `<target>`  
-  Permission: `blossom.tpa` (default: true) OR `blossom.tpa.command.tpacancel` (default: true)
+  Permission: `blossom-tpa:tpacancel` (default: ALL)
 
-A player with the permission `blossom.tpa.disallowed` will not be able to receive tpa requests.
+A player with the permission `blossom-tpa:disallowed` (default: NONE) will not be able to receive tpa requests.
 The player sending the tpa request will receive a warning message, while the player receiving the request will see nothing.
 
-A player with the permission `blossom.tpa.accept.always.tpa` or `blossom.tpa.accept.always.tpahere`
+A player with the permission `blossom-tpa:accept/always/tpa` (default: NONE) or 
+`blossom-tpa:accept/always/tpahere` (default: NONE)
 will always automatically accept any **incoming** tpa or tpahere request respectively.
 Neither of the players will receive any messages about the request.
 
-A player with the permission `blossom.tpa.accept.force.tpa` or `blossom.tpa.accept.force.tpahere`
+A player with the permission `blossom-tpa:accept/force/tpa` (default: NONE) or 
+`blossom-tpa:accept/force/tpahere` (default: NONE)
 will always have any **outgoing** tpa or tpahere request (respectively) automatically forced to be accepted.
 Neither of the players will receive any messages about the request.
 This behaviour is similar to the vanilla `/tp` command, but with the stand-still period.
+
+For migration from 26.3 or earlier to 26.4 or later, see [the migration guide](https://github.com/BlossomMods/BlossomLib/blob/2.7.0%2B26.4/README.md).
+For use before 26.4, use the migration guide backwards.
 
 ## Translation keys
 
